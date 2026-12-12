@@ -31,8 +31,10 @@ market per day; levels grow the grid and raise the burn.
    wandering kills you; stalls on the route and in dead ends change routing;
    coins reward detours; score = exploration + coins + leftover torch +
    time bonus; levels scale size and burn.
-3. **Feel / polish** — smooth cell-to-cell walking, held-key and click-to-walk
-   (BFS) controls, torch glow that shrinks as fuel dies, flame flicker,
+3. **Feel / polish** — smooth cell-to-cell walking, held-key controls plus
+   click-to-walk (BFS) restricted to explored lanes only, so a click retraces
+   lit routes but can never auto-solve through dark ones; torch glow that
+   shrinks as fuel dies, flame flicker,
    fireflies, lantern sway, coin spin, relight banner, pause/restart,
    WebAudio synth sounds (step, bump, coin, relight, win, lose), no assets.
 4. **Look / originality** — all art drawn in code: batik-dotted paving,

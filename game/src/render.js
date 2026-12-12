@@ -350,7 +350,7 @@ function drawPanel(ctx, state, animT) {
     text(ctx, value, colX, rowY + 30, 36, COLORS.ink, 'left', 900);
   });
 
-  text(ctx, 'WASD / arrows / click to walk', x + w / 2, y + h - 46, 17, COLORS.dim, 'center', 600);
+  text(ctx, 'WASD / arrows · click lit lanes to retrace', x + w / 2, y + h - 46, 17, COLORS.dim, 'center', 600);
   text(ctx, 'P pause · R restart · Enter start', x + w / 2, y + h - 20, 17, COLORS.dim, 'center', 600);
 }
 
@@ -386,7 +386,7 @@ function drawOverlay(ctx, state, animT) {
       'SATE · ES TEH · JAGUNG · KOPI · BAKSO',
       'Leave a trail of light, fill the map as you walk,',
       'and reach the lighthouse before the flame dies.',
-      `Daily seed ${state.seed} · Level ${state.level} · WASD / arrows / click`,
+      `Daily seed ${state.seed} · Level ${state.level} · WASD / arrows · click lit lanes`,
     ];
     lines.forEach((line, i) => text(ctx, line, cx, cy + 150 + i * 34, 23, COLORS.ink, 'center', 650));
     text(ctx, '▶  PRESS ENTER OR CLICK TO START', cx, cy + 150 + lines.length * 34 + 26, 27, COLORS.good, 'center', 900);

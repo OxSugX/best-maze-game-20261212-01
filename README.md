@@ -12,7 +12,7 @@ Mercusuar Pasar Malam — a seeded procedural maze through an Indonesian night m
 node serve.ts
 ```
 
-Then open http://localhost:8080 in a desktop browser. Move with WASD or the arrow keys, or click/tap a cell to walk there. Enter starts, P pauses, R restarts the same seed. Add `?seed=12345` for a specific market.
+Then open http://localhost:8080 in a desktop browser. Move with WASD or the arrow keys. Clicking/tapping only retraces lanes your torch has already lit — the target and every step of the route must be explored, so dark lanes (the lighthouse included) must be walked by hand and a click can never chart the way out for you. Enter starts, P pauses, R restarts the same seed. Add `?seed=12345` for a specific market.
 
 ---
 

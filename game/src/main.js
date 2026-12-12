@@ -2,7 +2,7 @@
 // loop, level flow, click-to-walk pathfinding, and screenshot staging.
 import { VIEW_W, VIEW_H, TORCH_MAX, levelSpec, tunedSpec } from './config.js';
 import { dailySeed } from './random.js';
-import { generateMaze, findPath } from './maze.js';
+import { generateMaze, findPath, keyOf } from './maze.js';
 import { makePlayer, revealAround, updatePlayer } from './player.js';
 import { bindInput } from './input.js';
 import { sounds } from './audio.js';
@@ -76,14 +76,27 @@ const input = bindInput(canvas, {
   },
   onTap(fx, fy) {
     if (state.mode !== 'play') { startPlay(); return; }
-    // Convert the tap into a maze cell and walk the shortest lane route.
+    // Convert the tap into a maze cell. Click-to-walk only retraces lanes
+    // the torch has already lit: the target must be explored, and the BFS
+    // route may only pass through explored cells. Dark lanes — the
+    // lighthouse included — must be walked by hand, so a click can never
+    // auto-solve the maze or erase the cost of a wrong turn.
     const geo = mazeGeometry(state.maze);
     const cx = Math.floor((fx * VIEW_W - geo.ox) / geo.cell);
     const cy = Math.floor((fy * VIEW_H - geo.oy) / geo.cell);
     if (cx < 0 || cy < 0 || cx >= state.maze.cols || cy >= state.maze.rows) return;
+    if (!state.explored.has(keyOf(cx, cy))) {
+      state.message = 'That lane is still dark — walk there first';
+      state.messageT = 2.4;
+      return;
+    }
     const from = { x: state.player.tx, y: state.player.ty };
-    const path = findPath(state.maze, from, { x: cx, y: cy });
+    const path = findPath(state.maze, from, { x: cx, y: cy }, state.explored);
     if (path) state.player.queue = path;
+    else {
+      state.message = 'No lit route there yet — explore closer first';
+      state.messageT = 2.4;
+    }
   },
 });
 

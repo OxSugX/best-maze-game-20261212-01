@@ -27,8 +27,12 @@ export function openNeighbours(maze, x, y) {
 }
 
 // Breadth-first shortest path; returns the cells after `from`, ending at `to`.
-export function findPath(maze, from, to) {
+// With `allowed` (a Set of "x,y" keys), the route may only enter allowed
+// cells — click-to-walk passes the explored set, so a click can retrace lit
+// lanes but can never chart a route through dark, unexplored ones.
+export function findPath(maze, from, to, allowed = null) {
   if (from.x === to.x && from.y === to.y) return [];
+  if (allowed && !allowed.has(keyOf(to.x, to.y))) return null;
   const prev = new Map([[keyOf(from.x, from.y), null]]);
   const queue = [from];
   while (queue.length) {
@@ -36,6 +40,7 @@ export function findPath(maze, from, to) {
     for (const next of openNeighbours(maze, cur.x, cur.y)) {
       const k = keyOf(next.x, next.y);
       if (prev.has(k)) continue;
+      if (allowed && !allowed.has(k)) continue;
       prev.set(k, cur);
       if (next.x === to.x && next.y === to.y) {
         const path = [];

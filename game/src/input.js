@@ -1,5 +1,6 @@
 // Keyboard + pointer input. Held directions walk continuously; a click or
-// tap asks the game to pathfind-walk to that cell; Enter/P/R drive screens.
+// tap asks the game to pathfind-walk to that cell through explored lanes
+// only (enforced in main.js); Enter/P/R drive screens.
 const KEY_DIRS = {
   ArrowUp: { dx: 0, dy: -1 }, KeyW: { dx: 0, dy: -1 },
   ArrowDown: { dx: 0, dy: 1 }, KeyS: { dx: 0, dy: 1 },
