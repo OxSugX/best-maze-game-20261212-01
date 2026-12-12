@@ -325,6 +325,17 @@ function drawPanel(ctx, state, animT) {
   grad.addColorStop(1, state.torch < 25 ? '#ef476f' : '#ffd60a');
   ctx.fillStyle = grad;
   if (frac > 0.01) { roundRect(ctx, barX + 2, barY + 2, (barW - 4) * frac, 22, 11); ctx.fill(); }
+  // Low-flame warning: the bar turning red alone is easy to miss mid-maze,
+  // so spell out the next move while there is still time to act on it.
+  if (state.mode === 'play' && state.torch < 25) {
+    const stallsLeft = state.maze.stalls.some((s) => !s.used);
+    const blink = Math.sin(animT * 6) > -0.2;
+    if (blink) {
+      text(ctx,
+        stallsLeft ? '⚠ Torch low — detour to a food stall!' : '⚠ Torch low — run for the lighthouse!',
+        x + w / 2, barY + 48, 17, COLORS.torchLow, 'center', 800);
+    }
+  }
 
   const stats = [
     ['TIME', formatTime(state.time)],
